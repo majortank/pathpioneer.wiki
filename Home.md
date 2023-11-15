@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathPioneer Wiki</title>
+  <!-- Add your CSS stylesheets or external stylesheets here -->
+</head>
+<body>
+
+  <h1>Welcome to the PathPioneer Wiki!</h1>
+
+  <h2>Project Overview</h2>
+  <p>PathPioneer is an interactive platform aimed at guiding GenZ IT interns through a structured learning path. It incorporates quizzes, skill assessments, and user authentication.</p>
+
+  <h2>File Structure</h2>
+  <pre>
+    src/
+        - components/
+            - Footer.js
+            - Fraction.css
+            - Fraction.js
+            - Navbar.js
+            - RewardPunishment.js
+            - SkillsMatrix.js
+        - contexts/
+            - auth.js
+        - images/
+            - logo.png
+        - app.css
+        - HomePage.js
+        - index.js
+        - LoginPage.js
+        - ResetPassword.js
+        - SignUpPage.js
+    - config.js
+  </pre>
+
+  <!-- Repeat the same structure as below for each section (Components, Contexts, Pages, Configuration, Entry Point) -->
+
+  <!-- Component Section -->
+  <h2>Components</h2>
+
+  <h3>Footer.js</h3>
+  <p>Description: Renders the footer section.</p>
+  <p>Functionality: Displays copyright information.</p>
+
+  <!-- Include code snippet -->
+  <pre><code class="language-js">
+    // Footer.js code snippet here
+  </code></pre>
+
+  <!-- Continue with the rest of the components... -->
+
+  <!-- Context Section -->
+  <h2>Contexts</h2>
+
+  <h3>auth.js</h3>
+  <p>Description: Handles user authentication functionality using Firebase.</p>
+  <p>Functionality: Manages user signup, login, password reset, and logout functionalities.</p>
+
+  <!-- Include code snippet -->
+  <pre><code class="language-js">
+    // auth.js code snippet here
+  </code></pre>
+
+  <!-- Continue with the rest of the contexts... -->
+
+  <!-- Page Section -->
+  <!-- Include code snippets and descriptions for pages like HomePage.js, LoginPage.js, etc. -->
+
+  <!-- Configuration Section -->
+  <!-- Include code snippets and descriptions for configuration files like config.js -->
+
+  <!-- Entry Point Section -->
+  <!-- Include code snippets and descriptions for entry point files like index.js -->
+
+  <!-- External Dependencies Section -->
+  <!-- List any external dependencies like React Router, Firebase, etc. -->
+
+</body>
+</html>
