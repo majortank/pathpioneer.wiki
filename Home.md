@@ -925,7 +925,7 @@ const SignUpPage = () => {
 export default SignUpPage;
 
 ``` 
-
+# pathpioneer/
 ## firebase (config.js) - For setting up firebase configuration
 ```javascript
 import { initializeApp } from 'firebase/app';
