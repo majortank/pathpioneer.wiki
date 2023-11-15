@@ -1,77 +1,949 @@
+# Welcome to the PathPioneer Wiki!
+
+## Project Overview
+PathPioneer is an interactive platform aimed at guiding GenZ IT interns through a structured learning path. It incorporates quizzes, skill assessments, and user authentication.
+
+## File Structure
+
+```
+src/
+    - components/
+        - Footer.js
+        - Fraction.css
+        - Fraction.js
+        - Navbar.js
+        - RewardPunishment.js
+        - SkillsMatrix.js
+    - contexts/
+        - auth.js
+    - images/
+        - logo.png
+    - app.css
+    - app.js
+    - HomePage.js
+    - index.html
+    - index.js
+    - LoginPage.js
+    - ResetPassword.js
+    - SignUpPage.js
+- config.js
+```
+
+## src/Components/
+Contains reusable UI components used across the application. Each component usually has its folder containing the component file (e.g., Component.js), any associated style files (e.g., Component.css), and possibly test files.
+
+### JavaScript Snipped (Footer.js)
+
+```javascript
+# Footer.js
+
+// Footer.js
+import React from 'react';
+
+const Footer = () => {
+  return (
+    <footer className="footer footer-center p-4 text-base-content">
+    <aside>
+        <p>Copyright © 2023 - All right reserved by PathPioneer</p>
+    </aside>
+</footer>
+  );
+};
+
+export default Footer
+```
+
+### CSS Snippet (Fraction.css)
+
+```css
+.fraction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.numerator {
+  font-size: 24px; /* Set your desired font size */
+}
+
+.denominator {
+  font-size: 24px; /* Set your desired font size */
+}
+```
+
+### JavaScript Snippet (Fraction.js)
+
+```javascript
+import React from 'react';
+import './fraction.css'; // Import your CSS file
+
+const Fraction = ({ x, y }) => {
+  return (
+    <div className="fraction">
+      <div className="numerator">{x}</div>
+      <div className="denominator">{y}</div>
+    </div>
+  );
+};
+
+export default Fraction;
+```
+
+### JavaScript Snippet (Navbar.js)
+
+```javascript
+import React, { useEffect } from 'react';
+import { useAuth } from '../contexts/auth';
+import '../app.css';
+
+import logo1 from '../images/logo1.png';
+
+import {BsFillPersonFill} from 'react-icons/bs';
+import { Link } from 'react-router-dom/dist';
+
+const Navbar = () => {
+  const { user, signOut } = useAuth();
+
+  const handleLogout = async (e) => {
+    e.preventDefault();
+    try {
+      await signOut();
+    } catch (error) {
+      console.error('Error signing in:', error);
+      
+    }
+  };
+  return (
+    <div className="navbar bg-base-100">
+        <div className="flex-1">
+            <label tabIndex={0} className="btn btn-ghost btn-circle avatar ml-5 inline-block">
+            <div className=" w-12  rounded-full">
+                <img src={logo1} />
+            </div>
+            
+            </label>
+            <a href='/' className="btn btn-ghost normal-case text-xl"><span className=" text-indigo-500 text-2xl logo">Path</span><span className=" text-fuchsia-500 text-2xl logo">Pioneer</span></a>
+        </div>
+    <div className="flex-none mr-2">
+        <div className="dropdown dropdown-end">
+        <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
+            <div className="w-10 rounded-full">
+                {
+                    !user ? <BsFillPersonFill className=' w-10 h-8 bg-primary text-white' /> :
+                    <BsFillPersonFill className=' w-10 h-8 bg-secondary text-white' />
+                }
+            </div>
+        </label>
+        <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+            <li className=' mb-2'>
+            {
+                !user ? (
+                    <a className="justify-between text-xs bg-primary text-white">
+                {
+                    user?.email ? user.email : "Sign In to Elevate"
+                }
+            </a>
+                ) :
+                (
+                    <a className="justify-between text-xs bg-secondary text-white">
+                {
+                    user?.email ? user.email : "Your Profile"
+                }
+            </a>
+                )
+            }
+            </li>
+            {
+            user ? (
+                <li>
+                    <Link onClick={handleLogout}>Logout</Link>
+                </li>
+                ) : (
+                <>
+                <li className=' mb-2'>
+                    <Link to={'/login'} >Login</Link>
+                </li>
+                <li>
+                    <Link to={'/register'} >Register</Link>
+                </li>
+                </>
+                )
+            }
+        </ul>
+        </div>
+    </div>
+    </div>
+  );
+};
+
+export default Navbar;
+```
+
+### JavaScript Snippet (RewardPunishment.js)
+
+```javascript
+import React, {useEffect, useState} from 'react';
+
+const RewardPunishment = ({ isCorrect }) => {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setVisible(false);
+    }, 3000); // Hide the emoji after 3 seconds (3000 milliseconds)
+
+    return () => clearTimeout(timeout); // Clean up the timeout on component unmount or re-render
+  }, []); // Empty dependency array ensures the effect runs only once after the initial render
+
+  return visible ? (
+    <>
+      {isCorrect ? (
+        <>
+          <div className="indicator-item indicator-middle indicator-center text-4xl">
+            <span className='animate-ping flex flex-row-reverse text-success'>👍 Nooice!</span>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="indicator-item indicator-middle indicator-center text-4xl">
+            <span className='animate-ping flex flex-row-reverse text-error'>👎 Oops!</span>
+          </div>
+        </>
+      )}
+    </>
+  ) : null;
+};
+
+export default RewardPunishment;
+
+```
+
+### JavaScript Snippet (SkillsMatrix.js)
+
+```javascript
+import React from "react";
+
+const SkillsMatrix = ({ userAnswers, questions }) => {
+  const calculateSkills = () => {
+    const skills = {};
+
+    // Iterate through user answers and update corresponding skills based on topic and focus area
+    for (const [questionIndex, userAnswer] of Object.entries(userAnswers)) {
+      const question = questions[questionIndex];
+      const { topic, focus_area } = question;
+
+      // Initialize skills for the topic if not already initialized
+      if (!skills[topic]) {
+        skills[topic] = {};
+      }
+
+      // Initialize skills for the focus area if not already initialized
+      if (!skills[topic][focus_area]) {
+        skills[topic][focus_area] = 0;
+      }
+
+      // Increment skill value for the corresponding topic and focus area
+      if (userAnswer === question.correct_answer) {
+        skills[topic][focus_area]++;
+      }
+    }
+
+    return skills;
+  };
+
+  const skills = calculateSkills();
+
+  return (
+    <div className="skills-matrix">
+      <h2>Skills Matrix</h2>
+      {Object.keys(skills).map((topic) => (
+        <div key={topic}>
+          <h3>{topic}</h3>
+          {Object.keys(skills[topic]).map((focusArea) => (
+            <div key={focusArea} className="progress-container">
+              <label>{focusArea}</label>
+              <progress
+                className={`progress ${skills[topic][focusArea] > 1 ? "progress-success" : "progress-error"}`}
+                value={skills[topic][focusArea]}
+                max="100"
+              ></progress>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default SkillsMatrix;
+```
+## src/Contexts/
+If your application uses context API for state management, this folder holds the context providers, custom hooks, or other context-related files.
+### JavaScript Snippet (auth.js)
+
+```javascript
+import React, { useState, useEffect, useContext, createContext } from 'react';
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signOut as firebaseSignOut,
+} from 'firebase/auth';
+import { auth } from '../../config';
+import { useCookies } from 'react-cookie';
+
+
+const AuthContext = createContext();
+
+export const useAuth = () => {
+  return useContext(AuthContext);
+};
+
+export const ContextProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [cookies, setCookie, removeCookie] = useCookies(['user']);
+
+  useEffect(() => {
+    const storedUser = cookies.user;
+    if (storedUser) {
+      setUser(storedUser);
+    } else {
+      const unsubscribe = auth.onAuthStateChanged((user) => {
+        setUser(user);
+      });
+
+      return () => unsubscribe();
+    }
+  }, [cookies.user]);
+
+  const signUpWithEmailAndPassword = async (email, password) => {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      setUser(userCredential.user);
+      setCookie('user', userCredential.user, { path: '/' });
+    } catch (error) {
+      console.error('Error signing up with email and password', error);
+    }
+  };
+
+  const signInWithEmail = async (email, password) => {
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      setUser(userCredential.user);
+      setCookie('user', userCredential.user, { path: '/' });
+    } catch (error) {
+      console.error('Error signing in with email and password', error);
+    }
+  };
+
+  const resetPassword = async (email) => {
+    try {
+      await sendPasswordResetEmail(auth, email);
+    } catch (error) {
+      console.error('Error sending password reset email', error);
+      throw error; 
+    }
+  };
+  
+  const signOut = async () => {
+    try {
+      await firebaseSignOut(auth);
+      removeCookie('user', { path: '/' });
+    } catch (error) {
+      console.error('Error signing out', error);
+    }
+  };
+
+  const values = {
+    user,
+    signUpWithEmailAndPassword,
+    signInWithEmail,
+    resetPassword,
+    signOut,
+  };
+
+  return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;
+};
+```
+## src/images/
+Contains static assets like images, fonts, or other media files used within the application.
+### Logo (logo.png)
+`Add your logo in this folder`
+
+## src/
+Holds higher-level components representing individual pages or views in your application. Each page might have its folder containing the page component, its styles, and other related assets.
+### global styles file (app.css) - Contains global styles, theme files, or CSS utilities used throughout the application.
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f5f3ff;
+    font-family: 'Roboto', sans-serif;
+    color: #4b5563;
+    min-width: 100vw;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* * {
+    border: solid red 1px;
+} */
+
+.flex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh; /* Set the container to fill the viewport height */
+}
+
+.logo {
+    font-family: 'Acme', sans-serif !important;
+}
+  
+.text {
+font-size: 16px;
+/* other styles */
+}
+
+.btn-outline {
+    outline-color: #c026d3;
+}
+
+.animate-ping {
+    animation: ping 4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.numerator {
+    border-bottom: solid 1px #d946ef;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+.denominator {
+    border-top: solid 1px #d946ef;
+    border-top-right-radius: 0px;
+    border-top-left-radius: 0px;
+}
+```
+
+### The root component (app.js) - routing setup file where the application's main structure or routing logic resides.
+```javascript
+import React from 'react';
+import './app.css';
+import { HashRouter as Router, Route, Routes } from 'react-router-dom';
+import Navbar from './components/navbar';
+import HomePage from './HomePage';
+import LoginPage from './LoginPage';
+import SignUpPage from './SignUpPage';
+
+const App = () => {
+  return (
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<SignUpPage />} />
+      </Routes>
+    </Router>
+  );
+};
+
+export default App;
+```
+
+### The home page (HomePage.js) - the root directory according to routing above( Has the Assessment quiz)
+```javascript
+import { redirect, useNavigate } from 'react-router-dom'; 
+import React, { useState, useEffect } from "react";
+import './app.css';
+import SkillsMatrix from "./components/SkillsMatrix";
+import Footer from "./components/Footer";
+import RewardPunishment from "./components/RewardPunishment";
+
+const API_BASE_URL = "https://www.pioneerapi.tangikuu.tech/question/all/";
+// const API_BASE_URL = "http://localhost:8000/question/all/";
+
+
+import logo from './images/logo.png';
+import logo1 from './images/logo1.png';
+
+import { useAuth } from './contexts/auth';
+
+const HomePage = () => {
+  const [questions, setQuestions] = useState([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [userAnswers, setUserAnswers] = useState({});
+  const [disabledOptions, setDisabledOptions] = useState({});
+  const [selectedLevel, setSelectedLevel] = useState("Beginner");
+  const { user, signOut } = useAuth();
+    const navigate = useNavigate();
+  useEffect(() => {
+    if (!user){
+        navigate('/login');
+      }
+
+  }, [user])
+  
+  const shuffleArray = (array) => {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  };
+
+  const fetchQuestions = (level) => {
+    fetch(`${API_BASE_URL}${level}`)
+      .then((response) => response.json())
+      .then((data) => {
+        const questionsWithShuffledOptions = data.map((question) => {
+          const shuffledOptions = shuffleArray(question.options);
+          return { ...question, options: shuffledOptions };
+        });
+        setQuestions(questionsWithShuffledOptions);
+      })
+      .catch((error) => console.error("Error fetching data: ", error));
+  };
+  
+
+  useEffect(() => {
+    fetchQuestions(selectedLevel);
+  }, [selectedLevel]);
+
+  const handleLevelChange = (event) => {
+    setSelectedLevel(event.target.value);
+  };
+
+  const handleAnswerChange = (selectedAnswer) => {
+    setUserAnswers({ ...userAnswers, [currentQuestionIndex]: selectedAnswer });
+    setDisabledOptions({ ...disabledOptions, [currentQuestionIndex]: true });
+  };
+
+  const handleNextQuestion = () => {
+    setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
+  };
+
+  const handlePreviousQuestion = () => {
+    setCurrentQuestionIndex((prevIndex) => prevIndex - 1);
+  };
+
+  const calculateScore = () => {
+    return questions.reduce((score, question, index) => {
+      const userAnswer = userAnswers[index];
+      if (userAnswer === question.correct_answer) {
+        score++;
+      }
+      return score;
+    }, 0);
+  };
+
+  const currentQuestion = questions[currentQuestionIndex];
+
+  if (!currentQuestion) {
+    return <div>Loading...</div>;
+  }
+
+  const score = calculateScore();
+
+  const isLastQuestion = currentQuestionIndex === questions.length - 1;
+
+  const progress = Math.round(((currentQuestionIndex + 1) / questions.length) * 100);
+  
+  
+
+  return (
+    <>
+      <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center">
+        <div className="level-selector mt-5 w-full" style={{ display: "flex", justifyContent: "space-between", alignItems: "start", flexDirection:"column-reverse" }}>
+          <div className=" ml-2">
+            <label className="mr-3 ml-2 text-lg text-secondary">Select your level:</label>
+            <select
+              className="select select-secondary w-full max-w-xs"
+              value={selectedLevel}
+              onChange={handleLevelChange}
+            >
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div className="radial-progress bg-secondary text-secondary-content text-lg border-4 border-secondary ml-2 mb-4" style={{ "--value": progress, "--size": "3rem" }}>
+            {progress}%
+          </div>
+        </div>
+
+        <div className="indicator mt-10 max-w-7xl">
+          <div className="indicator-item indicator-bottom indicator-center">
+            <button className="numerator btn btn-secondary w-10 text-3xl"><span className=" mx-2">{score}</span></button>
+            <button className="denominator btn btn-secondary w-10 text-3xl"><span className=" mx-2">{questions.length}</span></button>
+          </div>
+          {userAnswers[currentQuestionIndex] && ( // Display RewardPunishment component only if an answer has been selected
+        <RewardPunishment
+          isCorrect={userAnswers[currentQuestionIndex] === currentQuestion.correct_answer}
+        />
+      )}
+          <div className="card lg:card-side bg-base-100 shadow-xl">
+            <div className="card-body">
+              <div className=" w-4/5">
+                <div className="badge badge-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="inline-block w-4 h-4 stroke-current">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                      {currentQuestion.level} Level Assesment
+                  </div>
+              </div>
+              <div className="question-container">
+                <h2 className=" text-4xl mb-2">{currentQuestion.question}</h2>
+                <ul>
+                  {currentQuestion.options.map((option, index) => (
+                    <li key={index}>
+                      <label className=" text-xl">
+                        <input
+                        className="mr-2 radio-secondary radio-xs"
+                          type="radio"
+                          name={`question-${currentQuestionIndex}`}
+                          value={option}
+                          onChange={() => handleAnswerChange(option)}
+                          checked={userAnswers[currentQuestionIndex] === option}
+                          disabled={disabledOptions[currentQuestionIndex]}
+                        />
+                        {option}
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+                <div className="button-container">
+                  {currentQuestionIndex > 0 && (
+                    <button className="transition ease-in-out delay-150 btn btn-sm mt-4 mr-2 btn-outline btn-secondary hover:-translate-y-1 hover:scale-110 hover:bg-indigo-500 duration-300" onClick={handlePreviousQuestion}>Previous Question</button>
+                  )}
+                  {currentQuestionIndex < questions.length - 1 && (
+                    <button className="transition ease-in-out delay-150 btn btn-sm mt-4 btn-outline btn-secondary hover:-translate-y-1 hover:scale-110 hover:bg-indigo-500 duration-300" onClick={handleNextQuestion}>Next Question</button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    
+    </div>
+    {/* {isLastQuestion && (
+        <SkillsMatrix userAnswers={userAnswers} questions={questions} />
+      )} */}
+      <Footer />
+    </>
+    
+  );
+};
+
+export default HomePage;
+```
+### Main html file (index.html) -  serves as the entry point for the entire application.
+```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Add your CSS stylesheets or external stylesheets here -->
-</head>
-<body>
-
-  <h1>Welcome to the PathPioneer Wiki!</h1>
-
-  <h2>Project Overview</h2>
-  <p>PathPioneer is an interactive platform aimed at guiding GenZ IT interns through a structured learning path. It incorporates quizzes, skill assessments, and user authentication.</p>
-
-  <h2>File Structure</h2>
-  <pre>
-    src/
-        - components/
-            - Footer.js
-            - Fraction.css
-            - Fraction.js
-            - Navbar.js
-            - RewardPunishment.js
-            - SkillsMatrix.js
-        - contexts/
-            - auth.js
-        - images/
-            - logo.png
-        - app.css
-        - HomePage.js
-        - index.js
-        - LoginPage.js
-        - ResetPassword.js
-        - SignUpPage.js
-    - config.js
-  </pre>
-
-  <!-- Repeat the same structure as below for each section (Components, Contexts, Pages, Configuration, Entry Point) -->
-
-  <!-- Component Section -->
-  <h2>Components</h2>
-
-  <h3>Footer.js</h3>
-  <p>Description: Renders the footer section.</p>
-  <p>Functionality: Displays copyright information.</p>
-
-  <!-- Include code snippet -->
-  <pre><code class="language-js">
-    import React from 'react';
-    const Footer = () => {
-    return (
-             <footer className="footer footer-center p-4 text-base-content">
-              <aside>
-               <p>Copyright © 2023 - All right reserved by PathPioneer</p>
-              </aside>
-             </footer>
-           );
-         }; 
-  </code></pre>
-
- 
-  <!-- Continue with the rest of the contexts... -->
-
-  <!-- Page Section -->
-  <!-- Include code snippets and descriptions for pages like HomePage.js, LoginPage.js, etc. -->
-
-  <!-- Configuration Section -->
-  <!-- Include code snippets and descriptions for configuration files like config.js -->
-
-  <!-- Entry Point Section -->
-  <!-- Include code snippets and descriptions for entry point files like index.js -->
-
-  <!-- External Dependencies Section -->
-  <!-- List any external dependencies like React Router, Firebase, etc. -->
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=devide-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" conent="ie=edge" />
+    <title>PathPioneer - GenZ IT interns</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="app.js"></script>
+  </body>
 </html>
+```
+### The entry point of your React application (index.js) - where the main ReactDOM render function is called to render the app into the DOM.
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './app';
+import { ContextProvider } from './contexts/auth';
+
+ReactDOM.render(
+  <ContextProvider>
+    <App />
+  </ContextProvider>
+    ,
+  document.getElementById('root')
+);
+```
+### The login page (LoginPage.js) - allows registered users to login into the appliaction.
+```javascript
+import React, { useState, useEffect } from 'react';
+import { useAuth } from './contexts/auth';
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+
+
+
+const LoginPage = () => {
+  const {user, signInWithEmail } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const navigate = useNavigate();
+
+  const handleChangeEmail = (e) => {
+    setEmail(e.target.value);
+  };
+
+  const handleChangePassword = (e) => {
+    setPassword(e.target.value);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await signInWithEmail(email, password);
+      navigate('/');
+    } catch (error) {
+      console.error('Error signing in:', error);
+      // Handle error here (e.g., show error message)
+    }
+  };
+
+  useEffect(() => {
+    if (user) {
+      navigate("/");
+    }
+  }, [user]);
+
+  return (
+    <>
+      <div className="container bg-base-100 mx-auto mt-8 p-4 max-w-md rounded">
+        <h2 className="text-2xl font-bold mb-4">Your Career Adventure Awaits</h2>
+        <form className='' onSubmit={handleSubmit}>
+          <div className="space-y-4">
+            <div className='space-y-1'>
+              <label className="label">
+                <span className="label-text">Enter your email?</span>
+              </label>
+              <input
+                type="email"
+                className="input input-bordered input-primary w-full"
+                placeholder="Email"
+                value={email}
+                onChange={handleChangeEmail}
+                required
+              />
+            </div>
+            <div className='space-y-1'>
+              <label className="label">
+                <span className="label-text">Enter your password?</span>
+              </label>
+              <input
+                type="password"
+                className="input input-bordered input-primary w-full"
+                placeholder="Password"
+                value={password}
+                onChange={handleChangePassword}
+                required
+              />
+            </div>
+            <div className='space-y-1'>
+              <button className="btn-primary w-full py-2 rounded-lg bg-primary-500 hover:bg-primary-600 text-white" type="submit">
+                Sign In
+              </button>
+            </div>
+          </div>
+        </form>
+        <p className="mt-4 mx-auto text-sm">
+          Don't have an account? <Link to="/register" className="link link-primary">Sign up here</Link>.
+        </p>
+      </div>
+    </>
+  );
+};
+
+export default LoginPage;
+```
+### The Reset password page (ResetPassword.js) - Allows users to reset/update their password.
+```javascript
+import React, { useState } from 'react';
+import { useAuth } from './contexts/auth';
+
+const ResetPasswordPage = () => {
+  const { resetPassword } = useAuth();
+  const [email, setEmail] = useState('');
+
+  const handleResetPassword = async () => {
+    try {
+      await resetPassword(email);
+      alert('Password reset email sent. Please check your inbox.');
+    } catch (error) {
+      console.error('Error sending password reset email:', error);
+      // Handle error here (e.g., show error message)
+    }
+  };
+
+  return (
+    <div className="container mx-auto mt-8 p-4">
+      <h2 className="text-2xl font-bold mb-4">Reset Password</h2>
+      <input
+        type="email"
+        className="w-full p-2 mb-4 rounded border"
+        placeholder="Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <button className="btn-primary w-full" onClick={handleResetPassword}>Reset Password</button>
+    </div>
+  );
+};
+
+export default ResetPasswordPage;
+
+```
+### The Register page (SignUpPage.js) - Allows users to be added/created to the application.
+```javascript
+import React, { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from './contexts/auth';
+import './app.css';
+
+const SignUpPage = () => {
+  const { user, signUpWithEmailAndPassword } = useAuth();
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    confirmPassword: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    // Check if password matches confirmPassword
+    if (formData.password !== formData.confirmPassword) {
+      alert('Passwords do not match. Please try again.');
+      return;
+    }
+
+    try {
+      // Call the signUpWithEmailAndPassword function from the context provider
+      await signUpWithEmailAndPassword(formData.email, formData.password);
+      // Redirect the user after successful signup
+      navigate('/login'); // Redirect to the login page
+    } catch (error) {
+      // Handle signup errors (for example, display an error message to the user)
+      console.error('Error signing up:', error);
+    }
+  };
+
+  useEffect(() => {
+    if (user) {
+      navigate('/');
+    }
+  }, [user]);
+
+  return (
+    <div className="container bg-base-100 mx-auto mt-8 p-4 max-w-md rounded">
+      <h2 className="text-2xl font-bold mb-4 text-gray-600">Start Your Career Quest</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="space-y-4">
+          <div className="space-y-1">
+            <label className="label">
+              <span className="label-text">What is your email?</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="input input-bordered input-primary w-full"
+              required
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="label">
+              <span className="label-text">Password</span>
+            </label>
+            <input
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              className="input input-bordered input-primary w-full"
+              required
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="label">
+              <span className="label-text">Repeat your password</span>
+            </label>
+            <input
+              type="password"
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              className="input input-bordered input-primary w-full"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            className="btn-primary w-full py-2 rounded-lg bg-primary-500 hover:bg-primary-600 text-white"
+          >
+            Sign Up
+          </button>
+        </div>
+      </form>
+      <p className="mt-4 text-sm">
+        Already have an account? <Link to="/login" className="link link-primary">Sign in here</Link>.
+      </p>
+    </div>
+  );
+};
+
+export default SignUpPage;
+
+``` 
+
+## firebase (config.js) - For setting up firebase configuration
+```javascript
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+
+const firebaseConfig = {
+  apiKey: 'YOUR_API_KEY_HERE',
+  authDomain: 'YOUR_AUTH_DOMAIN_HERE',
+  projectId: 'YOUR_PROJECT_ID_HERE',
+  storageBucket: 'YOUR_STORAGE_BUCKET_HERE',
+  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID_HERE',
+  appId: 'YOUR_APP_ID_HERE',
+  measurementId: 'YOUR_MEASUREMENT_ID_HERE',
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+export { auth };
+
+```
