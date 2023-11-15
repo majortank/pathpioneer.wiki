@@ -1,9 +1,8 @@
-# Welcome to the PathPioneer Wiki!
+# Welcome to the PathPioneer Wiki! 🌟
+## Project Overview 🚀
+PathPioneer is an interactive platform designed to guide GenZ IT interns through a structured learning path. It incorporates quizzes, skill assessments, and user authentication.
 
-## Project Overview
-PathPioneer is an interactive platform aimed at guiding GenZ IT interns through a structured learning path. It incorporates quizzes, skill assessments, and user authentication.
-
-## File Structure
+## File Structure 📁
 
 ```
 src/
@@ -29,7 +28,7 @@ src/
 - config.js
 ```
 
-## src/Components/
+## src/Components/ 🧩
 Contains reusable UI components used across the application. Each component usually has its folder containing the component file (e.g., Component.js), any associated style files (e.g., Component.css), and possibly test files.
 
 ### JavaScript Snipped (Footer.js)
@@ -277,7 +276,7 @@ const SkillsMatrix = ({ userAnswers, questions }) => {
 
 export default SkillsMatrix;
 ```
-## src/Contexts/
+## src/Contexts/ 🔄
 If your application uses context API for state management, this folder holds the context providers, custom hooks, or other context-related files.
 ### JavaScript Snippet (auth.js)
 
@@ -366,7 +365,7 @@ export const ContextProvider = ({ children }) => {
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;
 };
 ```
-## src/images/
+## src/images/ 🖼️
 Contains static assets like images, fonts, or other media files used within the application.
 ### Logo (logo.png)
 `Add your logo in this folder`
