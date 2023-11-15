@@ -46,7 +46,18 @@
 
   <!-- Include code snippet -->
   <pre><code class="language-js">
-    // Footer.js code snippet here
+    import React from 'react';
+
+    const Footer = () => {
+    return (
+             <footer className="footer footer-center p-4 text-base-content">
+              <aside>
+               <p>Copyright © 2023 - All right reserved by PathPioneer</p>
+              </aside>
+             </footer>
+           );
+         }; 
+
   </code></pre>
 
   <!-- Continue with the rest of the components... -->
