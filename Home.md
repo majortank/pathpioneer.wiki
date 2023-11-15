@@ -47,7 +47,6 @@
   <!-- Include code snippet -->
   <pre><code class="language-js">
     import React from 'react';
-
     const Footer = () => {
     return (
              <footer className="footer footer-center p-4 text-base-content">
@@ -57,7 +56,6 @@
              </footer>
            );
          }; 
-
   </code></pre>
 
   <!-- Continue with the rest of the components... -->
