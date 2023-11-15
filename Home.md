@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PathPioneer Wiki</title>
   <!-- Add your CSS stylesheets or external stylesheets here -->
 </head>
 <body>
