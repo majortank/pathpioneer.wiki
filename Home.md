@@ -136,7 +136,7 @@ export default Fraction;
 
 > This component handles the UI layout for a navigation bar and includes conditional rendering based on user authentication status to display different options and information accordingly. It integrates with authentication-related functionality from the useAuth context.
 
-## Imports
+#### Imports
 
 - `React` and `useEffect` from React.
 - `useAuth` from a custom context (`auth.js`) used for authentication logic.
@@ -145,7 +145,7 @@ export default Fraction;
 - `BsFillPersonFill` from `react-icons/bs`: Imports an icon component representing a person icon.
 - `Link` from `'react-router-dom/dist'`: Imports the Link component from React Router DOM for navigation.
 
-## Navbar component
+#### Navbar component
 
 - Defines a functional component named `Navbar`.
 - `useAuth()`: Utilizes the `useAuth` hook to access authentication-related functionalities like `user` (the authenticated user object) and `signOut` (a function to sign out the user).
