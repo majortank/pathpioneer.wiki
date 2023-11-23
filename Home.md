@@ -517,6 +517,37 @@ Contains static assets like images, fonts, or other media files used within the 
 ## src/
 Holds higher-level components representing individual pages or views in your application. Each page might have its folder containing the page component, its styles, and other related assets.
 ### global styles file (app.css) - Contains global styles, theme files, or CSS utilities used throughout the application.
+> The code includes Tailwind CSS directives for base, components, and utilities.
+> It sets up general styling for the body and applies custom styles to specific classes for various elements like flex containers, text, buttons, animation effects, and fraction styling (numerator and denominator parts).
+> There's also a commented-out section that was an attempt to apply a red border to all elements for testing.
+
+#### Tailwind CSS Configuration:
+- `@tailwind base;`, `@tailwind components;`, `@tailwind utilities;`: Directives used by Tailwind CSS to inject its base styles, components, and utility classes into the CSS file.
+
+#### General Body Styling:
+- `body { ... }`: Styles applied to the `<body>` element.
+  - Resets margin, padding, and box-sizing for consistent layout across browsers.
+  - Sets the background color, font family, and default text color.
+  - Defines minimum width and height of the viewport (100vw and 100vh respectively).
+  - Handles overflow behavior for both vertical and horizontal scrolling.
+
+#### Commented Out Code:
+- `/* ... */`: A commented-out section that seems to be an attempt to apply a red border to all elements (`*`). This section is currently disabled.
+
+#### Custom Styling:
+- `.flex { ... }`: Styles applied to elements with the class `flex`.
+  - Sets up a flex container with column direction and centered alignment.
+  - Makes the container's height cover the full viewport height (100vh).
+- `.logo { ... }`: Custom styles for elements with the class `logo`.
+  - Overrides the font family for elements with this class to use the 'Acme' font.
+- `.text { ... }`: Styling for elements with the class `text`.
+  - Sets the font size to 16px for elements with this class.
+- `.btn-outline { ... }`: Styling for buttons or elements with the class `btn-outline`.
+  - Defines an outline color for these elements (#c026d3).
+- `.animate-ping { ... }`: Styling for elements with the class `animate-ping`.
+  - Applies an animation (ping) with specified timing to create a ping effect. The animation lasts 4s and is applied infinitely.
+- `.numerator { ... }`, `.denominator { ... }`: Styling for elements with classes `numerator` and `denominator` respectively.
+  - Sets borders for a fraction representation, giving styling to the numerator and denominator parts of the fraction.
 
 ```css
 @tailwind base;
