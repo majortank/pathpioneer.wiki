@@ -38,9 +38,6 @@ Contains reusable UI components used across the application. Each component usua
 
 
 ### JavaScript Snipped (Footer.js)
-
-```javascript
-# Footer.js
 #### Explanation:
 
 * import React from 'react';: Imports the React module, necessary for using JSX and creating React components.
@@ -58,6 +55,9 @@ Contains reusable UI components used across the application. Each component usua
 * export default Footer;: Exports the Footer component so that it can be imported and used in other parts of the application.
 
 * This Footer component encapsulates the HTML structure and content for the footer of a webpage, including a copyright notice. It's designed to be reusable across multiple pages or components within a React application.
+```javascript
+# Footer.js
+
 // Footer.js
 import React from 'react';
 
