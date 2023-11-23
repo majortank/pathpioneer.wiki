@@ -72,19 +72,20 @@ export default Footer
 ### JavaScript Snippet (Fraction.js)
 > This component is designed to display fractions in a visually styled manner based on the values passed in as props (x as the numerator and y as the denominator), using the styles defined in the associated CSS file. Adjust the usage of this Fraction component by passing appropriate numerator and denominator values when using it in other parts of your React application.
 
-* import React from 'react';: Imports the React module, necessary for creating React components.
+- `import React from 'react';`: Imports the React module, necessary for creating React components.
 
-* import './fraction.css';: Imports the associated CSS file fraction.css, allowing the component to apply the defined styles to its elements.
+- `import './fraction.css';`: Imports the associated CSS file fraction.css, allowing the component to apply the defined styles to its elements.
 
-* const Fraction = ({ x, y }) => { ... };: Defines a functional component named Fraction that receives x and y as props.
+- `const Fraction = ({ x, y }) => { ... };`: Defines a functional component named Fraction that receives `x` and `y` as props.
 
-* <div className="fraction">...</div>: Wraps the numerator and denominator within a parent <div> with the class name fraction, applying the CSS styles defined in the imported fraction.css file.
+- `...`: Wraps the numerator and denominator within a parent with the class name `fraction`, applying the CSS styles defined in the imported fraction.css file.
 
-* <div className="numerator">{x}</div>: Renders the numerator (x) within a <div> element with the class name numerator.
+- `{x}`: Renders the numerator (`x`) within a `<span>` element with the class name `numerator`.
 
-* <div className="denominator">{y}</div>: Renders the denominator (y) within a <div> element with the class name denominator.
+- `{y}`: Renders the denominator (`y`) within a `<span>` element with the class name `denominator`.
 
-* export default Fraction;: Exports the Fraction component so that it can be imported and used in other parts of the application.
+- `export default Fraction;`: Exports the Fraction component so that it can be imported and used in other parts of the application.
+
 
 ```javascript
 import React from 'react';
@@ -105,12 +106,15 @@ export default Fraction;
 ### CSS Snippet (Fraction.css)
 > The provided CSS code styles a component or class named .fraction. It sets up styles for displaying fractions in a column-oriented layout and defines specific styles for the numerator and denominator.
 
-* .fraction: Defines styles for elements with the class name fraction.
-* display: flex;: Changes the display to a flex container, allowing flexible layouts.
-* flex-direction: column;: Sets the flex container to display its items vertically in a column layout.
-* align-items: center;: Aligns the flex container's items (numerator and denominator) along the cross-axis (vertically) at the center.
-* .numerator and .denominator: Define styles for elements with the classes numerator and denominator respectively.
-* font-size: 24px;: Sets the font size to 24 pixels for both the numerator and denominator. You can adjust this value to change the size of the text.
+- `.fraction`: Defines styles for elements with the class name `fraction`.
+    - `display: flex;`: Changes the display to a flex container, allowing flexible layouts.
+    - `flex-direction: column;`: Sets the flex container to display its items vertically in a column layout.
+    - `align-items: center;`: Aligns the flex container's items (numerator and denominator) along the cross-axis (vertically) at the center.
+    
+- `.numerator` and `.denominator`: Define styles for elements with the classes `numerator` and `denominator` respectively.
+    - `font-size: 24px;`: Sets the font size to 24 pixels for both the numerator and denominator. This value can be adjusted to change the size of the text.
+
+
 ```css
 .fraction {
   display: flex;
