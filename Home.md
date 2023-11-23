@@ -76,7 +76,12 @@ export default Footer
 
 
 ### CSS Snippet (Fraction.css)
-
+* .fraction: Defines styles for elements with the class name fraction.
+* display: flex;: Changes the display to a flex container, allowing flexible layouts.
+* flex-direction: column;: Sets the flex container to display its items vertically in a column layout.
+* align-items: center;: Aligns the flex container's items (numerator and denominator) along the cross-axis (vertically) at the center.
+* .numerator and .denominator: Define styles for elements with the classes numerator and denominator respectively.
+* font-size: 24px;: Sets the font size to 24 pixels for both the numerator and denominator. You can adjust this value to change the size of the text.
 ```css
 .fraction {
   display: flex;
