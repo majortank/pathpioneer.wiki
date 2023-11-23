@@ -108,6 +108,8 @@ export default Fraction;
 ```
 
 ### CSS Snippet (Fraction.css)
+> The provided CSS code styles a component or class named .fraction. It sets up styles for displaying fractions in a column-oriented layout and defines specific styles for the numerator and denominator.
+
 * .fraction: Defines styles for elements with the class name fraction.
 * display: flex;: Changes the display to a flex container, allowing flexible layouts.
 * flex-direction: column;: Sets the flex container to display its items vertically in a column layout.
