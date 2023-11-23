@@ -7,26 +7,30 @@ PathPioneer is an interactive platform designed to guide GenZ IT interns through
 
 ```
 src/
-    - components/
-        - Footer.js
-        - Fraction.css
-        - Fraction.js
-        - Navbar.js
-        - RewardPunishment.js
-        - SkillsMatrix.js
-    - contexts/
-        - auth.js
-    - images/
-        - logo.png
-    - app.css
-    - app.js
-    - HomePage.js
-    - index.html
-    - index.js
-    - LoginPage.js
-    - ResetPassword.js
-    - SignUpPage.js
-- config.js
+├── components/
+|   ├── Footer.js               // Component for the footer section
+|   ├── Fraction.css            // CSS file for styling Fraction component
+|   ├── Fraction.js             // Component for handling fractions
+|   ├── Navbar.js               // Component for navigation bar
+|   ├── RewardPunishment.js     // Component related to rewards and punishments
+|   └── SkillsMatrix.js         // Component for managing skills matrix
+|
+├── contexts/
+|   └── auth.js                 // Context for authentication-related logic
+|
+├── images/
+|   └── logo.png                // Image file (likely a project logo)
+|
+├── app.css                     // Global CSS styles for the app
+├── app.js                      // Main file where the app is initialized
+├── HomePage.js                 // Component representing the home page
+├── index.html                  // HTML entry point for the app
+├── index.js                    // JavaScript entry point for rendering the app
+├── LoginPage.js                // Component for the login page
+├── ResetPassword.js            // Component for password reset functionality
+├── SignUpPage.js               // Component for user sign-up
+└── config.js                   // Configuration file (possibly containing app settings)
+
 ```
 
 ## src/Components/ 🧩
