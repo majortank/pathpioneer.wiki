@@ -75,6 +75,8 @@ export default Footer
 ```
 
 ### JavaScript Snippet (Fraction.js)
+> This component is designed to display fractions in a visually styled manner based on the values passed in as props (x as the numerator and y as the denominator), using the styles defined in the associated CSS file. Adjust the usage of this Fraction component by passing appropriate numerator and denominator values when using it in other parts of your React application.
+
 * import React from 'react';: Imports the React module, necessary for creating React components.
 
 * import './fraction.css';: Imports the associated CSS file fraction.css, allowing the component to apply the defined styles to its elements.
@@ -88,8 +90,6 @@ export default Footer
 * <div className="denominator">{y}</div>: Renders the denominator (y) within a <div> element with the class name denominator.
 
 * export default Fraction;: Exports the Fraction component so that it can be imported and used in other parts of the application.
-
-This component is designed to display fractions in a visually styled manner based on the values passed in as props (x as the numerator and y as the denominator), using the styles defined in the associated CSS file. Adjust the usage of this Fraction component by passing appropriate numerator and denominator values when using it in other parts of your React application.
 
 ```javascript
 import React from 'react';
@@ -133,7 +133,7 @@ export default Fraction;
 
 ### JavaScript Snippet (Navbar.js)
 
-> Navbar component, handling the navigation and user authentication functionalities.
+> This component handles the UI layout for a navigation bar and includes conditional rendering based on user authentication status to display different options and information accordingly. It integrates with authentication-related functionality from the useAuth context.
 
 Imports: The component imports necessary modules and resources:
 * React and useEffect from React.
@@ -156,8 +156,7 @@ Imports: The component imports necessary modules and resources:
 * Conditional rendering is used based on the user object to show different content and functionality for authenticated and unauthenticated users.
 
 * export default Navbar;: Exports the Navbar component to make it available for use in other parts of the application.
-
-* This component appears to handle the UI layout for a navigation bar and includes conditional rendering based on user authentication status to display different options and information accordingly. It integrates with authentication-related functionality from the useAuth context. 
+ 
 
 ```javascript
 import React, { useEffect } from 'react';
