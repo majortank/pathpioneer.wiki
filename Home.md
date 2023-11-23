@@ -305,22 +305,22 @@ export default RewardPunishment;
 ### JavaScript Snippet (SkillsMatrix.js)
 > This component calculates and visualizes a skills matrix, organizing skills based on topics and focus areas provided in the questions prop and the correctness of answers stored in the userAnswers prop. The progress bars indicate skill levels for each focus area within different topics. Adjustments to the rendering or logic can be made according to the specific requirements of the application.
 
-## Import Statement:
+#### Import Statement:
 Imports the `React` module from the `react` package.
 
-### SkillsMatrix Component:
+##### SkillsMatrix Component:
 - Accepts two props: `userAnswers` (an object containing user answers) and `questions` (an array of question objects).
 
-### calculateSkills Function:
+##### calculateSkills Function:
 - Calculates the skills matrix based on the provided `userAnswers` and `questions`.
 - Initializes an empty `skills` object to store skills related to topics and focus areas.
 - Iterates through `userAnswers` and updates the `skills` object based on the correctness of the answers for each topic and focus area.
 - For each user answer, it extracts the `topic` and `focus_area` from the corresponding question and updates the `skills` object accordingly.
 
-### `const skills = calculateSkills();`:
+#### `const skills = calculateSkills();`:
 - Calls the `calculateSkills` function to compute the skills matrix.
 
-### return() Statement:
+#### return() Statement:
 - Renders JSX that represents the skills matrix structure.
 - Generates a `<div>` with the class name `skills-matrix`.
 - For each `topic` in the `skills` object, it creates a subsection with a heading (`<h3>`).
@@ -328,7 +328,7 @@ Imports the `React` module from the `react` package.
 - The progress bar's value is determined by the number of correct answers for the specific `focusArea`, with its maximum value set to 100.
 - The progress bar's color class (`progress-success` or `progress-error`) is determined based on the skill value being greater than 1.
 
-### `export default SkillsMatrix;`:
+#### `export default SkillsMatrix;`:
 - Exports the `SkillsMatrix` component for use in other parts of the application.
 
 ```javascript
