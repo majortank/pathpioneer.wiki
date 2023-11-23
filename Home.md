@@ -75,6 +75,21 @@ export default Footer
 ```
 
 ### JavaScript Snippet (Fraction.js)
+* import React from 'react';: Imports the React module, necessary for creating React components.
+
+* import './fraction.css';: Imports the associated CSS file fraction.css, allowing the component to apply the defined styles to its elements.
+
+* const Fraction = ({ x, y }) => { ... };: Defines a functional component named Fraction that receives x and y as props.
+
+* <div className="fraction">...</div>: Wraps the numerator and denominator within a parent <div> with the class name fraction, applying the CSS styles defined in the imported fraction.css file.
+
+* <div className="numerator">{x}</div>: Renders the numerator (x) within a <div> element with the class name numerator.
+
+* <div className="denominator">{y}</div>: Renders the denominator (y) within a <div> element with the class name denominator.
+
+* export default Fraction;: Exports the Fraction component so that it can be imported and used in other parts of the application.
+
+This component is designed to display fractions in a visually styled manner based on the values passed in as props (x as the numerator and y as the denominator), using the styles defined in the associated CSS file. Adjust the usage of this Fraction component by passing appropriate numerator and denominator values when using it in other parts of your React application.
 
 ```javascript
 import React from 'react';
