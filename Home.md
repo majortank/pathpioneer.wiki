@@ -57,23 +57,6 @@ const Footer = () => {
 
 export default Footer
 ```
-#### Explanation:
-
-* import React from 'react';: Imports the React module, necessary for using JSX and creating React components.
-
-* Footer = () => { ... };: Defines a functional component named Footer.
-
-* return ( ... );: The component's JSX markup. It renders a <footer> element with specific classes applied for styling purposes using Tailwind CSS.
-
-* className="footer footer-center p-4 text-base-content": Applies Tailwind CSS classes to the <footer> element for styling. Classes like footer, footer-center, p-4, and text-base-content are used for positioning, padding, and text styling.
-
-* <aside>...</aside>: Contains the copyright notice within a <aside> element.
-
-* <p>Copyright © 2023 - All rights reserved by PathPioneer</p>: Displays the copyright notice with the year and the company name.
-
-* export default Footer;: Exports the Footer component so that it can be imported and used in other parts of the application.
-
-* This Footer component encapsulates the HTML structure and content for the footer of a webpage, including a copyright notice. It's designed to be reusable across multiple pages or components within a React application.
 
 
 ### CSS Snippet (Fraction.css)
