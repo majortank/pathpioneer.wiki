@@ -246,7 +246,7 @@ export default Navbar;
 ### JavaScript Snippet (RewardPunishment.js)
 > This component is designed to provide visual feedback (either a thumbs-up or thumbs-down emoji) based on the correctness of a certain action or input (isCorrect prop). It then hides the message after 3 seconds using state and effects in React. Adjustments to timing, emojis, or styling can be made as per the application's requirements.
 
-## Imports
+#### Imports
 - Imports `React`, `useEffect`, and `useState` from the React library.
 
 #### RewardPunishment Component:
