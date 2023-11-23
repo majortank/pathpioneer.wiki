@@ -38,7 +38,7 @@ Contains reusable UI components used across the application. Each component usua
 
 
 ### JavaScript Snipped (Footer.js)
-#### Explanation:
+> This Footer component encapsulates the HTML structure and content for the footer of a webpage, including a copyright notice. It's designed to be reusable across multiple pages or components within a React application.
 
 * import React from 'react';: Imports the React module, necessary for using JSX and creating React components.
 
