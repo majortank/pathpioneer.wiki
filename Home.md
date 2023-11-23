@@ -136,28 +136,24 @@ export default Fraction;
 
 > This component handles the UI layout for a navigation bar and includes conditional rendering based on user authentication status to display different options and information accordingly. It integrates with authentication-related functionality from the useAuth context.
 
-Imports: The component imports necessary modules and resources:
-* React and useEffect from React.
-* useAuth from a custom context (auth.js) used for authentication logic.
-* '../app.css': Imports a CSS file (possibly containing global styles for the app).
-* logo1 from '../images/logo1.png': Imports an image resource (likely a logo).
-* BsFillPersonFill from react-icons/bs: Imports an icon component from react-icons/bs representing a person icon.
-* Link from 'react-router-dom/dist': Imports the Link component from React Router DOM for navigation.
+## Imports
 
-* Navbar component: Defines a functional component named Navbar.
+- `React` and `useEffect` from React.
+- `useAuth` from a custom context (`auth.js`) used for authentication logic.
+- `'../app.css'`: Imports a CSS file, likely containing global styles for the app.
+- `logo1` from `'../images/logo1.png'`: Imports an image resource, probably a logo.
+- `BsFillPersonFill` from `react-icons/bs`: Imports an icon component representing a person icon.
+- `Link` from `'react-router-dom/dist'`: Imports the Link component from React Router DOM for navigation.
 
-* useAuth(): Uses the useAuth hook to access authentication-related functionalities like user (the authenticated user object) and signOut (a function to sign out the user).
+## Navbar component
 
-* handleLogout(): Defines a function to handle user logout. It prevents the default behavior of an event (likely a click) and calls the signOut function obtained from useAuth().
-
-* return(): Returns JSX that represents the structure and content of the Navbar.
-
-* The JSX defines a navigation bar (<div className="navbar bg-base-100">) with sections for the logo, app name, user profile dropdown, and authentication links like login and register.
-
-* Conditional rendering is used based on the user object to show different content and functionality for authenticated and unauthenticated users.
-
-* export default Navbar;: Exports the Navbar component to make it available for use in other parts of the application.
- 
+- Defines a functional component named `Navbar`.
+- `useAuth()`: Utilizes the `useAuth` hook to access authentication-related functionalities like `user` (the authenticated user object) and `signOut` (a function to sign out the user).
+- `handleLogout()`: Defines a function to handle user logout, preventing the default behavior of an event (likely a click) and calling the `signOut` function obtained from `useAuth()`.
+- `return()`: Returns JSX that represents the structure and content of the Navbar.
+- The JSX defines a navigation bar (`<div className="navbar bg-base-100">`) with sections for the logo, app name, user profile dropdown, and authentication links like login and register.
+- Conditional rendering is used based on the `user` object to display different content and functionality for authenticated and unauthenticated users.
+- `export default Navbar;`: Exports the Navbar component to make it available for use in other parts of the application.
 
 ```javascript
 import React, { useEffect } from 'react';
@@ -250,25 +246,24 @@ export default Navbar;
 ### JavaScript Snippet (RewardPunishment.js)
 > This component is designed to provide visual feedback (either a thumbs-up or thumbs-down emoji) based on the correctness of a certain action or input (isCorrect prop). It then hides the message after 3 seconds using state and effects in React. Adjustments to timing, emojis, or styling can be made as per the application's requirements.
 
-* Imports React, useEffect, and useState from React library.
+## Imports
+- Imports `React`, `useEffect`, and `useState` from the React library.
 
-RewardPunishment Component:
+### RewardPunishment Component:
+- Receives a prop named `isCorrect`.
+- Uses the `useState` hook to manage the visible state, initialized as true.
 
-  - Receives a prop named isCorrect.
-  - Uses the useState hook to manage the visible state, initialized as true.
-  
-useEffect:
+### useEffect:
+- Sets up a `setTimeout` within the effect that triggers after the component mounts.
+- After 3 seconds (3000 milliseconds), it sets the visible state to false, effectively hiding the emoji message.
 
-  - Sets up a setTimeout within the effect that triggers after the component mounts.
-  - After 3 seconds (3000 milliseconds), it sets the visible state to false, effectively hiding the emoji message.
-  - return Statement:
+### return Statement:
+- Conditionally renders content based on the visible state.
+- If `visible` is true, it renders either a success emoji (👍) or an error emoji (👎) based on the `isCorrect` prop.
+- The emoji is wrapped in a `<span>` element with additional styling classes (`text-success` or `text-error`) for color and animation effects (`animate-ping`).
 
- * Conditionally renders content based on the visible state.
- * If visible is true, it renders either a success emoji (👍) or an error emoji (👎) based on the isCorrect prop.
- * The emoji is wrapped in a <span> element with additional styling classes (text-success or text-error) for color and animation effects (animate-ping).
- * export default RewardPunishment;:
-
- * Exports the RewardPunishment component for use in other parts of the application.
+### export default RewardPunishment;:
+- Exports the `RewardPunishment` component for use in other parts of the application.
 
 ```javascript
 import React, {useEffect, useState} from 'react';
