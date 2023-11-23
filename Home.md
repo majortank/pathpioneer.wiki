@@ -255,20 +255,21 @@ export default Navbar;
 
 * RewardPunishment Component:
 
-* * Receives a prop named isCorrect.
-* * Uses the useState hook to manage the visible state, initialized as true.
-* * useEffect:
+ * Receives a prop named isCorrect.
+ * Uses the useState hook to manage the visible state, initialized as true.
+ * useEffect:
 
-* Sets up a setTimeout within the effect that triggers after the component mounts.
-* After 3 seconds (3000 milliseconds), it sets the visible state to false, effectively hiding the emoji message.
-* return Statement:
+ * Sets up a setTimeout within the effect that triggers after the component mounts.
+ * After 3 seconds (3000 milliseconds), it sets the visible state to false, effectively hiding the emoji message.
+ * return Statement:
 
-* Conditionally renders content based on the visible state.
-* If visible is true, it renders either a success emoji (👍) or an error emoji (👎) based on the isCorrect prop.
-* The emoji is wrapped in a <span> element with additional styling classes (text-success or text-error) for color and animation effects (animate-ping).
-* export default RewardPunishment;:
+ * Conditionally renders content based on the visible state.
+ * If visible is true, it renders either a success emoji (👍) or an error emoji (👎) based on the isCorrect prop.
+ * The emoji is wrapped in a <span> element with additional styling classes (text-success or text-error) for color and animation effects (animate-ping).
+ * export default RewardPunishment;:
 
-* Exports the RewardPunishment component for use in other parts of the application.
+ * Exports the RewardPunishment component for use in other parts of the application.
+
 ```javascript
 import React, {useEffect, useState} from 'react';
 
