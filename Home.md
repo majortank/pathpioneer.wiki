@@ -133,6 +133,32 @@ export default Fraction;
 
 ### JavaScript Snippet (Navbar.js)
 
+> Navbar component, handling the navigation and user authentication functionalities.
+
+Imports: The component imports necessary modules and resources:
+* React and useEffect from React.
+* useAuth from a custom context (auth.js) used for authentication logic.
+* '../app.css': Imports a CSS file (possibly containing global styles for the app).
+* logo1 from '../images/logo1.png': Imports an image resource (likely a logo).
+* BsFillPersonFill from react-icons/bs: Imports an icon component from react-icons/bs representing a person icon.
+* Link from 'react-router-dom/dist': Imports the Link component from React Router DOM for navigation.
+
+* Navbar component: Defines a functional component named Navbar.
+
+* useAuth(): Uses the useAuth hook to access authentication-related functionalities like user (the authenticated user object) and signOut (a function to sign out the user).
+
+* handleLogout(): Defines a function to handle user logout. It prevents the default behavior of an event (likely a click) and calls the signOut function obtained from useAuth().
+
+* return(): Returns JSX that represents the structure and content of the Navbar.
+
+* The JSX defines a navigation bar (<div className="navbar bg-base-100">) with sections for the logo, app name, user profile dropdown, and authentication links like login and register.
+
+* Conditional rendering is used based on the user object to show different content and functionality for authenticated and unauthenticated users.
+
+* export default Navbar;: Exports the Navbar component to make it available for use in other parts of the application.
+
+* This component appears to handle the UI layout for a navigation bar and includes conditional rendering based on user authentication status to display different options and information accordingly. It integrates with authentication-related functionality from the useAuth context. 
+
 ```javascript
 import React, { useEffect } from 'react';
 import { useAuth } from '../contexts/auth';
