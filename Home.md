@@ -610,6 +610,36 @@ font-size: 16px;
 ```
 
 ### The root component (app.js) - routing setup file where the application's main structure or routing logic resides.
+> This code sets up a basic routing structure for a React application using React Router.
+> It imports necessary components and sets them to render based on specific URL paths.
+> The Router, Route, Routes components from React Router are used to define the application's routing logic, rendering different components for different URLs.
+
+#### Imports:
+- `React`: Imports the React library.
+- `'./app.css'`: Imports a CSS file for styling purposes.
+- `{ HashRouter as Router, Route, Routes }`: Imports components (`HashRouter`, `Route`, `Routes`) from React Router for handling routing within the application.
+- Component Imports: Imports components (`Navbar`, `HomePage`, `LoginPage`, `SignUpPage`) that correspond to different routes.
+
+#### App Component:
+- `const App = () => { ... }`: Defines the main functional component for the application.
+
+#### Return:
+
+#### Router Setup:
+- **Uses HashRouter** (from React Router) as the top-level router component.
+
+#### Components Rendering:
+- `<Navbar />`: Renders the Navbar component at the top level. This component may represent a navigation bar that persists across different routes.
+
+#### Routes Configuration:
+- `<Routes>`: Wraps the individual `<Route>` components.
+  - `<Route path="/" element={<HomePage />} />`: Sets up a route for the path `'/'` that renders the `HomePage` component when the URL matches this route.
+  - `<Route path="/login" element={<LoginPage />} />`: Sets up a route for the path `'/login'` that renders the `LoginPage` component when the URL matches this route.
+  - `<Route path="/register" element={<SignUpPage />} />`: Sets up a route for the path `'/register'` that renders the `SignUpPage` component when the URL matches this route.
+
+#### Export:
+- `export default App;`: Exports the `App` component to be used as the main entry point of the application.
+
 ```javascript
 import React from 'react';
 import './app.css';
@@ -636,6 +666,53 @@ export default App;
 ```
 
 ### The home page (HomePage.js) - the root directory according to routing above( Has the Assessment quiz)
+> This component represents the main page of an assessment application. It fetches and displays questions based on the selected level, tracks user answers, calculates scores, handles navigation between questions, and provides a user-friendly interface for taking an assessment. It also handles authentication by redirecting users to the login page if not logged in.
+
+#### Imports:
+- `React`: Imports the React library.
+- `'./app.css'`: Imports a CSS file for styling purposes.
+- Component Imports: Imports various components (`SkillsMatrix`, `Footer`, `RewardPunishment`) used within the `HomePage` component.
+- `useAuth` from `'./contexts/auth'`: Imports the `useAuth` hook from an authentication context.
+
+#### HomePage Component:
+- **Functional Component**: The `HomePage` component is a functional component.
+
+#### State Variables:
+- `questions`: Stores an array of questions fetched from an API.
+- `currentQuestionIndex`: Keeps track of the index of the current question being displayed.
+- `userAnswers`: Stores the user's answers to each question.
+- `disabledOptions`: Tracks disabled options for each question.
+- `selectedLevel`: Keeps track of the selected level (Beginner, Intermediate, Advanced).
+- `user`: Holds the user authentication data obtained from the `useAuth` hook.
+
+#### Hooks:
+- `useNavigate` Hook: Initializes the `navigate` function from React Router for navigation.
+- `useEffect` Hooks:
+  - Checks if there's no user logged in and redirects to the login page using `navigate('/login')`.
+  - Fetches questions based on the selected level when the component mounts or when `selectedLevel` changes.
+
+#### Helper Functions:
+- `shuffleArray`: Randomly shuffles an array.
+- `calculateScore`: Computes the user's score based on correct answers.
+
+#### Event Handling Functions:
+- `handleLevelChange`: Handles the change in the selected level.
+- `handleAnswerChange`: Handles changes in the user's selected answer for a question.
+- `handleNextQuestion`, `handlePreviousQuestion`: Handle navigation to the next and previous questions respectively.
+
+#### Rendering Logic:
+- Conditional rendering based on the availability of questions.
+- Displays a loading message if questions are being fetched.
+- Displays UI elements related to displaying questions, level selection, progress, answers, navigation buttons, etc.
+- Conditionally renders the `RewardPunishment` component based on whether an answer has been selected for the current question.
+
+#### Return Statement:
+- **Returns JSX elements** representing the UI of the `HomePage`.
+
+#### Export:
+- `export default HomePage;`: Exports the `HomePage` component for use in other parts of the application.
+
+
 ```javascript
 import { redirect, useNavigate } from 'react-router-dom'; 
 import React, { useState, useEffect } from "react";
