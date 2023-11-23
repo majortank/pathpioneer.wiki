@@ -392,6 +392,38 @@ export default SkillsMatrix;
 If your application uses context API for state management, this folder holds the context providers, custom hooks, or other context-related files.
 ### JavaScript Snippet (auth.js)
 
+> This code sets up a context for authentication, manages user authentication state, and provides functions for user registration, login, password reset, and logout throughout the React application.
+
+## Imports:
+- `React`, `useState`, `useEffect`, `useContext`, `createContext`: Imports necessary modules/hooks from React for state management and context creation.
+- Firebase Auth Functions:
+  - `getAuth`, `createUserWithEmailAndPassword`, `signInWithEmailAndPassword`, `sendPasswordResetEmail`, `signOut`: Imported functions from Firebase Auth to handle authentication operations.
+- `auth` from `../../config`: Imports Firebase auth object from a configuration file (e.g., `config.js`) containing Firebase configuration settings.
+- `useCookies`: Imports a hook (`useCookies`) from a package (`react-cookie`) used for managing cookies in React.
+
+## Context Setup:
+- `AuthContext`: Creates a React context using `createContext()` to manage authentication-related state and functions.
+- `useAuth` Hook: Defines a custom hook `useAuth` that allows components to consume the authentication context.
+- `ContextProvider` Component: Defines a component responsible for providing authentication-related state and functions to its children using the context.
+
+## State and Effects:
+- State Variables: Declares state variables (`user` and `cookies`) using the `useState` hook.
+- `useEffect`: Sets up an effect to manage user authentication state:
+  - Checks for a stored user in cookies. If found, sets the `user` state. If not found, subscribes to Firebase's `onAuthStateChanged` to listen for changes in user authentication state.
+
+## Authentication Functions:
+- `signUpWithEmailAndPassword`: Handles user registration using email and password. Upon success, updates the `user` state and sets a cookie with the user's information.
+- `signInWithEmail`: Handles user login using email and password. On successful login, updates the `user` state and sets a cookie with the user's information.
+- `resetPassword`: Handles sending a password reset email using the provided email address.
+- `signOut`: Handles user logout. Removes the user cookie upon successful logout.
+
+## Context Values and Provider:
+- `values`: Contains authentication-related state and functions to be passed as values to the context.
+- `AuthContext.Provider`: Provides the values to the context, making them available to its children components.
+
+## Return:
+- `return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;`: Renders the `AuthContext.Provider` component, wrapping the children components with access to the authentication context.
+
 ```javascript
 import React, { useState, useEffect, useContext, createContext } from 'react';
 import {
