@@ -48,8 +48,6 @@ Contains reusable UI components used across the application. Each component usua
 - `Copyright © 2023 - All rights reserved by PathPioneer`: Displays the copyright notice with the year and the company name.
 - `export default Footer;`: Exports the Footer component so that it can be imported and used in other parts of the application.
 
-This Footer component encapsulates the HTML structure and content for the footer of a webpage, including a copyright notice. It's designed to be reusable across multiple pages or components within a React application.
-
 ```javascript
 # Footer.js
 
